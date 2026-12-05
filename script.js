@@ -1,20 +1,22 @@
-document.addEventListener("DOMContentLoaded", function () {
+const music = document.getElementById("music");
 
-    const artwork = document.getElementById("art");
+music.volume = 1.0;
+music.muted = false;
+music.loop = true;
 
-    function useLocalArtwork() {
-        artwork.removeEventListener("error", useLocalArtwork);
-        artwork.src = "./mQDOyzAn8prL.jpg";
+async function startMusic() {
+    try {
+        await music.play();
+
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("keydown", startMusic);
+
+    } catch (error) {
+        console.log("Playback blocked or audio unavailable:", error);
     }
+}
 
-    artwork.addEventListener("error", useLocalArtwork);
+document.addEventListener("click", startMusic);
+document.addEventListener("keydown", startMusic);
 
-    if (artwork.complete && artwork.naturalWidth === 0) {
-        useLocalArtwork();
-    }
-
-    artwork.addEventListener("dragstart", function (event) {
-        event.preventDefault();
-    });
-
-});
+window.addEventListener("load", startMusic);
