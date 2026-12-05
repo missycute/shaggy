@@ -1,13 +1,20 @@
-// xatspace handles autoplay through the Media code above.
- // Clicking the artwork opens the song if autoplay is blocked.
-const artwork = document.getElementById("art");
+document.addEventListener("DOMContentLoaded", function () {
 
-function useLocalArtwork() {
-  artwork.removeEventListener("error", useLocalArtwork);
-  artwork.src = "./mQDOyzAn8prL.jpg";
-}
+    const artwork = document.getElementById("art");
 
-artwork.addEventListener("error", useLocalArtwork);
-if (artwork.complete && artwork.naturalWidth === 0) {
-  useLocalArtwork();
-}
+    function useLocalArtwork() {
+        artwork.removeEventListener("error", useLocalArtwork);
+        artwork.src = "./mQDOyzAn8prL.jpg";
+    }
+
+    artwork.addEventListener("error", useLocalArtwork);
+
+    if (artwork.complete && artwork.naturalWidth === 0) {
+        useLocalArtwork();
+    }
+
+    artwork.addEventListener("dragstart", function (event) {
+        event.preventDefault();
+    });
+
+});
