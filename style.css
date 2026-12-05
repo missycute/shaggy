@@ -7,24 +7,25 @@
 html, body {
     width: 100%;
     height: 100%;
-    background: #0c0813;
     overflow: hidden;
+    background: #0c0813;
 }
 
 .wallpaper {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
 }
 
 .wallpaper img {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
     user-select: none;
-    pointer-events: none;
+}
+
+#music {
+    display: none;
 }
 
 @media (orientation: portrait) {
